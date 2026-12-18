@@ -51,14 +51,15 @@ LINE = (
     "energy — set how late you are, and choose your tone from sheepish "
     "to shameless. Sample: 'Sorry I'm late — my GPS rerouted me "
     "through my own childhood and I had to stop for snacks.' Save "
-    "favorites and track excuses you've used, so you never repeat "
-    "yourself. Download LateAgain: be fashionably, forgivably late."
+    "favorites, track used excuses, never repeat yourself. Download "
+    "LateAgain and arrive fashionably, forgivably late."
 )
 
 
 def main() -> None:
     assert 1 <= len(LINE) <= 500, f"entry must be 1-500 chars, got {len(LINE)}"
     assert LINE == LINE.strip(), "entry must not have leading/trailing whitespace"
+    assert "\n" not in LINE and "  " not in LINE, "entry stays one scannable paragraph"
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
